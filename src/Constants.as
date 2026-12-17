@@ -2,7 +2,7 @@ const bool DEV = Meta::ExecutingPlugin().Name.ToLower().EndsWith("(dev)");
 const bool OP_DEV_MODE = Meta::IsDeveloperMode();
 
 #if TMNEXT
-const bool OP_EXTRACT_PERMISSION = OpenplanetHasFullPermissions();
+const bool OP_EXTRACT_PERMISSION = Permissions::UseExternalProgram();
 #else
 const bool OP_EXTRACT_PERMISSION = true;
 #endif
