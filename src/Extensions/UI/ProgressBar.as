@@ -1,5 +1,5 @@
 namespace ProgressBar
-{ 
+{
     namespace _
     {
         bool IsLoading = false;
@@ -14,7 +14,7 @@ namespace ProgressBar
     {
         _::Label = label;
         _::TotalCount = totalCount;
-       
+
         _::IsLoading = true;
         _::LoadProgress = 0.0f;
         _::CurrentCount = 0;
@@ -28,7 +28,7 @@ namespace ProgressBar
 
         _::Text = _::Label + " (" + _::CurrentCount + "/" + _::TotalCount + ")";
     }
-    
+
     void Stop()
     {
         _::IsLoading = false;
@@ -37,7 +37,9 @@ namespace ProgressBar
     void Render()
     {
         if (!_::IsLoading)
+        {
             return;
+        }
 
         string progressBarText = Text::Format("%.2f%%", _::LoadProgress * 100.0f);
 

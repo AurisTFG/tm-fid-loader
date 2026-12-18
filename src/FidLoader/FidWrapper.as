@@ -1,22 +1,22 @@
 class FidWrapper
 {
-	CSystemFidFile@ fid = null;
+    CSystemFidFile@ fid = null;
 
     uint id;
-	string filePath;
-	string folderPath;
-	FidsGetFunction getFunction = FidsGetFunction::None;
+    string filePath;
+    string folderPath;
+    FidsGetFunction getFunction = FidsGetFunction::None;
 
-	FidWrapper() { }
-    FidWrapper(CSystemFidFile@ &in _fid, const string &in _filePath, FidsGetFunction _function) 
-	{
+    FidWrapper() { }
+    FidWrapper(CSystemFidFile@ &in _fid, const string &in _filePath, FidsGetFunction _function)
+    {
         this.id = g_idCounter++;
-		@this.fid = _fid;
-		this.filePath = _filePath;
-		this.getFunction = _function;
+        @this.fid = _fid;
+        this.filePath = _filePath;
+        this.getFunction = _function;
 
-		folderPath = IO::FromDataFolder("Extract/" + filePath.Replace(fid.FileName, ""));
-	}
+        folderPath = IO::FromDataFolder("Extract/" + filePath.Replace(fid.FileName, ""));
+    }
 
     int CompareWithSortSpec(const FidWrapper &in other) const
     {
@@ -28,20 +28,22 @@ class FidWrapper
             switch (spec.ColumnIndex)
             {
                 case FidWrapperColumnID::GetFunction: delta = this.getFunction - other.getFunction; break;
-                case FidWrapperColumnID::FilePath:    delta = (this.filePath < other.filePath) ? -1 : (this.filePath > other.filePath) ? +1 : 0; break;
-				case FidWrapperColumnID::FileSize:    delta = this.fid.ByteSize - other.fid.ByteSize; break;
-				default: throw("Sorting not implemented for column " + spec.ColumnIndex); break;
+                case FidWrapperColumnID::FilePath:    delta = (this.filePath < other.filePath) ? -1 : (this.filePath > other.filePath) ? 1 : 0; break;
+                case FidWrapperColumnID::FileSize:    delta = this.fid.ByteSize - other.fid.ByteSize; break;
+                default: throw("Sorting not implemented for column " + spec.ColumnIndex); break;
             }
 
             if (delta != 0)
+            {
                 return (spec.SortDirection == UI::SortDirection::Ascending) ? delta : -delta;
+            }
         }
 
         return other.id - this.id; // Fall back to original order when no sort specs are specified. Useful when UI::TableFlags::SortTristate is enabled or if sorting algorithm is unstable.
     }
 
     void Extract()
-    {	
+    {
         if (!OP_EXTRACT_PERMISSION)
         {
             TextFade::Start("Club access is required to extract files.", LogLevel::Error);
@@ -49,15 +51,21 @@ class FidWrapper
         }
 
         if (Fids::Extract(this.fid, Settings::HookMethod))
+        {
             TextFade::Start("Successfully extracted file \"" + this.filePath + "\"", LogLevel::Success);
+        }
         else
+        {
             TextFade::Start("Failed to extract " + "\"" + this.filePath + "\"", LogLevel::Error);
+        }
     }
 
     void PreloadNod()
     {
-        if (@fid.Nod == null)
+        if (fid.Nod is null)
+        {
             Fids::Preload(fid);
+        }
     }
 
     void OpenNodExplorer()
@@ -74,13 +82,13 @@ class FidWrapper
         }
 
         PreloadNod();
-        if (@fid.Nod == null)
+        if (fid.Nod is null)
         {
             TextFade::Start("Failed to preload nod for " + "\"" + this.filePath + "\"", LogLevel::Error);
             return;
         }
 
-        ExploreNod(this.fid.FileName, this.fid.Nod); 
+        ExploreNod(this.fid.FileName, this.fid.Nod);
         TextFade::Start("Opening Nod Explorer for fid " + "\"" + this.filePath + "\"", LogLevel::Success);
     }
 

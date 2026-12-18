@@ -1,8 +1,17 @@
+enum LogLevel
+{
+    Info = 0,
+    Success = 1,
+    Warning = 2,
+    Error = 3
+}
+
 namespace TextFade
-{ 
+{
     namespace _
     {
         const float DURATION = 3000.0f; // 3 seconds
+        const array<vec4> LOG_LEVEL_COLORS = { Colors::White, Colors::Green, Colors::Yellow, Colors::Red };
 
         vec4 Color = Colors::White;
         string Text = "";
@@ -11,10 +20,12 @@ namespace TextFade
     void Start(const string &in text, LogLevel level = LogLevel::Info, bool printToLog = true)
     {
         _::Text = text;
-        _::Color = GetLogLevelColor(level);
+        _::Color = _::LOG_LEVEL_COLORS[level];
 
         if (!printToLog || _::Text == "")
+        {
             return;
+        }
 
         switch (level)
         {
@@ -32,7 +43,7 @@ namespace TextFade
                 break;
         }
     }
-    
+
     void Stop()
     {
         _::Text = "";
@@ -49,10 +60,14 @@ namespace TextFade
     void Update(float dt)
     {
         if (_::Text == "")
+        {
             return;
-        
+        }
+
         _::Color.w -= dt / _::DURATION;
         if (_::Color.w <= 0.0f)
+        {
             Stop();
+        }
     }
 }
