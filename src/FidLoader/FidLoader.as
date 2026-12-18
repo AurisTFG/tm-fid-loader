@@ -131,10 +131,10 @@ namespace FidLoader
         {
             UI::TableSetupScrollFreeze(0, 1);
 
-            UI::TableSetupColumn("Get Function",    UI::TableColumnFlags::None, 0.0f, FidWrapperColumnID::GetFunction);
+            UI::TableSetupColumn("Get Function", UI::TableColumnFlags::None, 0.0f, FidWrapperColumnID::GetFunction);
             UI::TableSetupColumn("File path", UI::TableColumnFlags::WidthStretch, 0.0f, FidWrapperColumnID::FilePath);
-            UI::TableSetupColumn("Size, B",      UI::TableColumnFlags::WidthFixed, 70.0f, FidWrapperColumnID::FileSize);
-            UI::TableSetupColumn("Actions",   UI::TableColumnFlags::NoSort, 0.0f, FidWrapperColumnID::Actions);
+            UI::TableSetupColumn("Size, B", UI::TableColumnFlags::WidthFixed, 70.0f, FidWrapperColumnID::FileSize);
+            UI::TableSetupColumn("Actions", UI::TableColumnFlags::NoSort, 0.0f, FidWrapperColumnID::Actions);
 
             UI::TableNextRow(UI::TableRowFlags::Headers);
             for (int i = 0; i < UI::TableGetColumnCount(); i++)
@@ -405,7 +405,7 @@ namespace FidLoader
 
         if (getFunction == FidsGetFunction::Fake && Settings::GetFake)
         {
-            if (filePath.EndsWith(".Script.txt")  && !filePath.StartsWith("Titles/Trackmania/Scripts/"))
+            if (filePath.EndsWith(".Script.txt") && !filePath.StartsWith("Titles/Trackmania/Scripts/"))
             {
                 @fileFid = Fids::GetFake("Titles/Trackmania/Scripts/" + filePath);
             }
