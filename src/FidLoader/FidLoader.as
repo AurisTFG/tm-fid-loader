@@ -87,6 +87,7 @@ namespace FidLoader
         if (fids.Length == 0 || Settings::DisableTableRender)
         {
             UI::End();
+
             return;
         }
 
@@ -270,6 +271,7 @@ namespace FidLoader
         if (newFids.Length == 0)
         {
             TextFade::Start("Did not find any files.", LogLevel::Error);
+
             return;
         }
 
@@ -295,6 +297,7 @@ namespace FidLoader
         if (!OP_EXTRACT_PERMISSION)
         {
             TextFade::Start("Club access is required to extract files.", LogLevel::Error);
+
             return;
         }
 
@@ -317,6 +320,7 @@ namespace FidLoader
         if (count == 0)
         {
             TextFade::Start("Did not manage to extract any files.", LogLevel::Error);
+
             return;
         }
 
@@ -347,6 +351,7 @@ namespace FidLoader
         if (count == 0)
         {
             TextFade::Start("Did not manage to preload any nods.", LogLevel::Error);
+
             return;
         }
 
@@ -393,10 +398,12 @@ namespace FidLoader
     bool IsFidValid(CSystemFidFile@ fid)
     {
 #if TMNEXT
-        return fid !is null && fid.TimeWrite != "?";
+        bool isValid = fid !is null && fid.TimeWrite != "?";
 #else
-        return fid !is null && fid.ByteSize != 0;
+        bool isValid = fid !is null && fid.ByteSize != 0;
 #endif
+
+        return isValid;
     }
 
     FidWrapper@ GetFid(FidsGetFunction getFunction, const string &in filePath)
@@ -450,7 +457,9 @@ namespace FidLoader
             return null;
         }
 
-        return FidWrapper(fileFid, filePath, getFunction);
+        FidWrapper@ fidWrapper = FidWrapper(fileFid, filePath, getFunction);
+
+        return fidWrapper;
     }
 
     void ComputeTableHeight(const string &in rowOption)

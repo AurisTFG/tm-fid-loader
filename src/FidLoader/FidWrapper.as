@@ -35,11 +35,15 @@ class FidWrapper
 
             if (delta != 0)
             {
-                return (spec.SortDirection == UI::SortDirection::Ascending) ? delta : -delta;
+                int sortedDelta = (spec.SortDirection == UI::SortDirection::Ascending) ? delta : -delta;
+
+                return sortedDelta;
             }
         }
 
-        return other.id - this.id; // Fall back to original order when no sort specs are specified. Useful when UI::TableFlags::SortTristate is enabled or if sorting algorithm is unstable.
+        int originalOrder = other.id - this.id; // Fall back to original order when no sort specs are specified. Useful when UI::TableFlags::SortTristate is enabled or if sorting algorithm is unstable.
+
+        return originalOrder;
     }
 
     void Extract()
@@ -47,6 +51,7 @@ class FidWrapper
         if (!OP_EXTRACT_PERMISSION)
         {
             TextFade::Start("Club access is required to extract files.", LogLevel::Error);
+
             return;
         }
 
@@ -73,11 +78,13 @@ class FidWrapper
         if (!OP_EXTRACT_PERMISSION)
         {
             TextFade::Start("Club access is required to Explore Nods.", LogLevel::Error);
+
             return;
         }
         if (!OP_DEV_MODE)
         {
             TextFade::Start("Enable Developer Mode in Openplanet to Explore Nods.", LogLevel::Warning);
+
             return;
         }
 
@@ -85,6 +92,7 @@ class FidWrapper
         if (fid.Nod is null)
         {
             TextFade::Start("Failed to preload nod for " + "\"" + this.filePath + "\"", LogLevel::Error);
+
             return;
         }
 
@@ -97,6 +105,7 @@ class FidWrapper
         if (!IO::FolderExists(this.folderPath))
         {
             TextFade::Start("Folder " + "\"" + this.folderPath + "\" does not exist. Extract the file to create it.", LogLevel::Error);
+
             return;
         }
 
